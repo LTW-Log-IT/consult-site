@@ -9,8 +9,39 @@ const who = [
   { h: 'Teaming and growing', p: 'You want to sub to a prime, bring on partners, or move from subcontractor to prime. We help you find partners, define roles and workshare, and present your company clearly.' },
 ];
 const linkCls = 'font-heading font-bold text-contrast underline decoration-brass decoration-2';
+const faqs = [
+  {
+    "q": "Do you guarantee contract awards?",
+    "a": "No. Awards depend on the customer, the competition, pricing, and many factors outside anyone's control. We help you make better decisions and submit stronger, compliant responses."
+  },
+  {
+    "q": "We have never done federal work. Can you still help?",
+    "a": "Yes. Many of the companies we want to help are starting out. We begin with where your work fits and which buyers to target."
+  },
+  {
+    "q": "Do you write the proposal or review ours?",
+    "a": "Either. We can manage and write with your subject-matter experts, or review your draft against the instructions and evaluation criteria."
+  },
+  {
+    "q": "Do you need a CAGE code to work with us?",
+    "a": "No. Our CAGE code is pending. Our delivery pursuits are subcontract/teaming until CAGE is active. Consulting sold commercially to companies does not require a CAGE code; a federal consulting task order does."
+  },
+  {
+    "q": "How do you handle conflicts of interest?",
+    "a": "We run a conflict check before proposal support and keep client bid data separate from our own pursuits. Read the <a href=\"/firewall/\" class=\"underline decoration-brass decoration-2 font-semibold text-contrast\">Firewall policy</a>."
+  }
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
+  })),
+};
 ---
-<Base title="Home" description="BD support for small businesses in federal and defense contracting: opportunity research, bid/no-bid, capture, teaming, proposal development, capability statements, and marketing materials.">
+<Base title="Home" jsonLd={faqSchema} description="BD support for small businesses in federal and defense contracting: opportunity research, bid/no-bid, capture, teaming, proposal development, capability statements, and marketing materials.">
   <section class="bg-gunmetal text-paper">
     <div class="wrap py-20 md:py-24">
       <p class="eyebrow text-brass">BD support for small businesses in federal and defense contracting</p>
@@ -91,26 +122,12 @@ const linkCls = 'font-heading font-bold text-contrast underline decoration-brass
       <p class="eyebrow text-field">FAQ</p>
       <h2 class="mt-2">Common questions</h2>
       <div class="mt-8 space-y-3">
-        <details class="bg-paper border border-[#dcdcd8] p-4">
-          <summary class="cursor-pointer font-heading font-bold text-lg">Do you guarantee contract awards?</summary>
-          <p class="mt-3">No. Awards depend on the customer, the competition, pricing, and many factors outside anyone's control. We help you make better decisions and submit stronger, compliant responses.</p>
-        </details>
-        <details class="bg-paper border border-[#dcdcd8] p-4">
-          <summary class="cursor-pointer font-heading font-bold text-lg">We have never done federal work. Can you still help?</summary>
-          <p class="mt-3">Yes. Many of the companies we want to help are starting out. We begin with where your work fits and which buyers to target.</p>
-        </details>
-        <details class="bg-paper border border-[#dcdcd8] p-4">
-          <summary class="cursor-pointer font-heading font-bold text-lg">Do you write the proposal or review ours?</summary>
-          <p class="mt-3">Either. We can manage and write with your subject-matter experts, or review your draft against the instructions and evaluation criteria.</p>
-        </details>
-        <details class="bg-paper border border-[#dcdcd8] p-4">
-          <summary class="cursor-pointer font-heading font-bold text-lg">Do you need a CAGE code to work with us?</summary>
-          <p class="mt-3">No. Our CAGE code is pending. Our delivery pursuits are subcontract/teaming until CAGE is active. Consulting sold commercially to companies does not require a CAGE code; a federal consulting task order does.</p>
-        </details>
-        <details class="bg-paper border border-[#dcdcd8] p-4">
-          <summary class="cursor-pointer font-heading font-bold text-lg">How do you handle conflicts of interest?</summary>
-          <p class="mt-3">We run a conflict check before proposal support and keep client bid data separate from our own pursuits. Read the <a href="/firewall/" class="underline decoration-brass decoration-2 font-semibold text-contrast">Firewall policy</a>.</p>
-        </details>
+        {faqs.map((f) => (
+          <details class="bg-paper border border-[#dcdcd8] p-4">
+            <summary class="cursor-pointer font-heading font-bold text-lg">{f.q}</summary>
+            <p class="mt-3" set:html={f.a} />
+          </details>
+        ))}
       </div>
     </div>
   </section>

@@ -2,8 +2,29 @@
 import '../styles/global.css';
 import CageLine from '../components/CageLine.astro';
 
-interface Props { title: string; description: string; internal?: boolean; }
-const { title, description, internal = false } = Astro.props;
+interface Props { title: string; description: string; internal?: boolean; jsonLd?: unknown; }
+const { title, description, internal = false, jsonLd } = Astro.props;
+// Site-wide structured data: who we are and how the consulting arm relates to the main company.
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': 'https://consult.leadthewaylogistics.info/#business',
+  name: 'Lead the Way Logistics & IT BD Consulting',
+  description: 'Business development support for small businesses in federal and defense contracting: opportunity research, bid/no-bid, capture, teaming, proposal development and capability statements.',
+  url: 'https://consult.leadthewaylogistics.info/',
+  email: 'capture@leadthewaylogistics.info',
+  address: { '@type': 'PostalAddress', addressLocality: 'Killeen', addressRegion: 'TX', addressCountry: 'US' },
+  areaServed: { '@type': 'Country', name: 'United States' },
+  parentOrganization: {
+    '@type': 'Organization',
+    '@id': 'https://leadthewaylogistics.info/#organization',
+    name: 'Lead the Way Logistics & IT LLC',
+    url: 'https://leadthewaylogistics.info/',
+  },
+  knowsAbout: ['Federal contracting', 'Capture management', 'Proposal development', 'Bid/no-bid decisions', 'Teaming agreements', 'Capability statements', 'Sources sought and RFI responses'],
+};
+const extra = Array.isArray(jsonLd) ? jsonLd : jsonLd == null ? [] : [jsonLd];
+const ldBlocks = internal ? [] : [orgSchema, ...extra].map((b) => JSON.stringify(b).replace(/</g, '\\u003c'));
 const fullTitle = internal
   ? `Internal: ${title === 'Home' ? 'BD method library' : title} | Lead the Way Logistics & IT`
   : title === 'Home'
@@ -34,6 +55,7 @@ const navLinkClass = (href: string) => ['font-heading font-semibold no-underline
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1A1A1A" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {internal ? (
@@ -48,6 +70,13 @@ const navLinkClass = (href: string) => ['font-heading font-semibold no-underline
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content="Lead the Way Logistics & IT" />
+        <meta property="og:locale" content="en_US" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={fullTitle} />
+        <meta name="twitter:description" content={description} />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        {ldBlocks.map((json) => <script type="application/ld+json" set:html={json} />)}
       </>
     )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
