@@ -11,7 +11,7 @@ npm run build
 
 ## Structure
 
-- Public pages: `/`, `/services/`, `/process/`, `/about/`, `/firewall/`, `/contact/`
+- Public pages: `/`, `/services/`, `/platform/`, `/process/`, `/about/`, `/firewall/`, `/contact/`
 - Internal reference pages (v1 method and engagement library): `/internal/`, `/internal/method/`, `/internal/engagements/`, `/internal/proof/`, `/internal/firewall/`
 - Retired v1 public URLs redirect: `/method/` -> `/process/`, `/engagements/` -> `/services/`, `/proof/` -> `/about/`
 
