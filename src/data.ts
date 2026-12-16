@@ -153,6 +153,62 @@ export const services = allServices.filter((s) => !s.optional || showRegistratio
 // Homepage grid order per brief (Proposal review only appears on /services/ and in the form).
 export const homeServiceIds = ['opportunity-identification', 'bid-no-bid', 'capture', 'teaming', 'proposal-development', 'rfi-sources-sought', 'capability-statements', 'marketing-materials', 'bd-system', 'registration-readiness'];
 
+/** Platform tiers aligned with ltw-bd-tool `docs/business/BUSINESS-MODEL.md` §2 (names and scope; no prices until Joe approves #449). */
+export type PlatformTier = {
+  id: string;
+  name: string;
+  audience: string;
+  includes: string[];
+};
+
+export const platformTiers: PlatformTier[] = [
+  {
+    id: 'pipeline',
+    name: 'Pipeline',
+    audience: '1 company, up to 3 users',
+    includes: [
+      'Automated SAM intake',
+      'Recompete radar',
+      'Hard bid/no-bid gates',
+      'Chance-to-win scoring and gate briefs',
+      'Calendar and deadline tracking',
+      'Debrief packet and clocks',
+    ],
+  },
+  {
+    id: 'capture',
+    name: 'Capture',
+    audience: '1 company, up to 5 users, with your own isolated workspace and content library',
+    includes: [
+      'Everything in Pipeline',
+      'Content library',
+      'Compliance shred',
+      'Capture plan',
+      'Teaming finder with line-of-sight and ostensible-sub checks',
+      'AI drafting (monthly token cap)',
+      'Color-team workflow',
+    ],
+  },
+  {
+    id: 'capture-joe',
+    name: 'Capture + Joe',
+    audience: 'Capture tier plus a monthly consulting block',
+    includes: [
+      'Everything in Capture',
+      'Monthly capture strategy and gate reviews with Joe',
+      'Red Team / Gold Team chairing as needed',
+    ],
+  },
+];
+
+export const platformWorkspaceFeatures = [
+  'Opportunities matched to your NAICS, location, and set-asides, with the reason for each match',
+  'Bid or pass decisions with a clear recommendation and your approval',
+  'Registration readiness: SAM, certifications, and vendor lists with renewal reminders',
+  'Deadlines, tasks, and documents in one place, on phone or desktop',
+  'Your data stays in your workspace',
+];
+
 export const processSteps = [
   { n: 1, name: 'Identify', short: 'find opportunities that fit.', what: 'Search SAM.gov notices, agency forecasts, and pre-solicitation activity against your target list.', get: 'Pipeline entries.' },
   { n: 2, name: 'Qualify', short: 'make the bid/no-bid call early.', gate: 'Gate: bid/no-bid', tag: 'decision gate', what: 'Score fit, customer access, competition, teaming position, and resources.', get: 'Scorecard and recommendation.' },
