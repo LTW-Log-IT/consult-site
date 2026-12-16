@@ -14,6 +14,7 @@ const norm = (p: string) => (p.endsWith('/') ? p : p + '/');
 const path = norm(Astro.url.pathname);
 const publicNav = [
   { href: '/services/', label: 'Services' },
+  { href: '/pricing/', label: 'Pricing' },
   { href: '/platform/', label: 'Platform' },
   { href: '/process/', label: 'Process' },
   { href: '/about/', label: 'About' },
