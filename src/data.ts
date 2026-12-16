@@ -209,6 +209,89 @@ export const platformWorkspaceFeatures = [
   'Your data stays in your workspace',
 ];
 
+/** Small-business consulting menu (PL-068). Copy: ltw-bd-consulting-ops marketing/WEBSITE-COPY-DRAFT.md §A. No prices until Joe approves agile-hub #449. */
+export type SmallBusinessService = {
+  id: string;
+  name: string;
+  deliverable: string;
+};
+
+export const smallBusinessHowItWorks = [
+  { n: 1, name: 'Discovery', text: 'We learn your goals, your numbers and your limits.' },
+  { n: 2, name: 'Research', text: 'Local market, competitors, rules, funding and buyers, all sourced.' },
+  { n: 3, name: 'Your plan', text: 'Written for your business, not a template.' },
+  { n: 4, name: 'Next steps on a schedule', text: 'Each action has an owner, a date and a done-when test, tracked in your own dashboard.' },
+  { n: 5, name: 'Check-ins', text: 'We review progress at 30 days and keep the plan current.' },
+];
+
+export const smallBusinessServices: SmallBusinessService[] = [
+  { id: 'business-plan', name: 'Business plan', deliverable: 'Full plan with market, operations, financial projection, risks and a 90-day action plan' },
+  { id: 'loan-ready', name: 'Loan-ready plan and package', deliverable: 'Lender-ready plan, projections, sources and uses, checklist of lender forms' },
+  { id: 'investor-package', name: 'Investor package', deliverable: 'Pitch deck, investor memo, model, data-room index' },
+  { id: 'marketing-plan', name: 'Marketing plan', deliverable: 'Goals, best customers, offers, channels, budget and a 90-day calendar' },
+  { id: 'government-sales', name: 'Government sales plan', deliverable: 'Where your business can win public work, registrations, a 90-day plan' },
+  { id: 'registration-readiness-sb', name: 'Registration readiness', deliverable: 'SAM.gov, SBA certifications and vendor-list checklist with renewal dates' },
+  { id: 'capability-statement-sb', name: 'Capability statement', deliverable: 'One-page statement buyers expect' },
+  { id: 'feasibility', name: 'Feasibility study', deliverable: 'Go or no-go on a new location, line or purchase' },
+  { id: 'financial-health', name: 'Financial health check', deliverable: 'Your ratios against your industry, ranked fixes' },
+  { id: 'cash-flow', name: 'Cash-flow forecast', deliverable: '13-week and 12-month forecast with break-even' },
+  { id: 'competitive-analysis', name: 'Competitive analysis', deliverable: 'Who you compete with, where the open position is' },
+  { id: 'online-presence', name: 'Online presence audit', deliverable: 'Map listing, reviews, website and local search fixes' },
+  { id: 'process-improvement', name: 'Process improvement', deliverable: 'Measured before-and-after on your slowest process' },
+  { id: 'exit-succession', name: 'Exit and succession plan', deliverable: 'Options, readiness gaps and a roadmap' },
+  { id: 'advisory-retainer', name: 'Advisory retainer', deliverable: 'Monthly numbers review and quarterly plan refresh' },
+];
+
+export type SmallBusinessPackage = {
+  id: string;
+  name: string;
+  includes: string[];
+};
+
+/** Package names from WEBSITE-COPY-DRAFT §A; line items use approved public service names only. */
+export const smallBusinessPackages: SmallBusinessPackage[] = [
+  {
+    id: 'start-right',
+    name: 'Start right',
+    includes: ['Discovery and intel brief', 'Business plan', 'Registration readiness'],
+  },
+  {
+    id: 'grow',
+    name: 'Grow',
+    includes: ['Discovery and intel brief', 'Business plan', 'Marketing plan'],
+  },
+  {
+    id: 'get-funded',
+    name: 'Get funded',
+    includes: ['Discovery and intel brief', 'Financial health check', 'Cash-flow forecast', 'Business plan', 'Loan-ready plan and package or investor package'],
+  },
+  {
+    id: 'sell-to-government',
+    name: 'Sell to government',
+    includes: ['Discovery and intel brief', 'Government sales plan', 'Registration readiness', 'Capability statement'],
+  },
+  {
+    id: 'run-better',
+    name: 'Run better',
+    includes: ['Discovery and intel brief', 'Process improvement', 'Financial health check'],
+  },
+  {
+    id: 'plan-the-exit',
+    name: 'Plan the exit',
+    includes: ['Financial health check', 'Exit and succession plan'],
+  },
+];
+
+export const smallBusinessAlwaysIncluded = [
+  'Sourced research',
+  'Plain-English documents you own',
+  'An action plan in your dashboard',
+  'A 30-day check-in',
+];
+
+export const smallBusinessExcluded =
+  'Legal, tax or investment advice, or filing on your behalf. We work alongside your attorney, CPA and lender.';
+
 export const processSteps = [
   { n: 1, name: 'Identify', short: 'find opportunities that fit.', what: 'Search SAM.gov notices, agency forecasts, and pre-solicitation activity against your target list.', get: 'Pipeline entries.' },
   { n: 2, name: 'Qualify', short: 'make the bid/no-bid call early.', gate: 'Gate: bid/no-bid', tag: 'decision gate', what: 'Score fit, customer access, competition, teaming position, and resources.', get: 'Scorecard and recommendation.' },
