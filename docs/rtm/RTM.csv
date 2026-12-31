@@ -1,0 +1,11 @@
+req_id,module,section_or_ref,requirement,source_product_owner,phase_or_priority,status,completed_date,release_version,pr_or_commit,deployed_at_ct,verification_notes
+CSW-01,Pages,gh-pages,"Home, About, Contact, Process and Firewall pages are on the public site",Joe,P1,live,2026-12-13,,90dfa63 (gh-pages),2026-12-13 03:51 CT,Files are in the published branch; the address itself was not opened for this trace
+CSW-02,Pages,agile-hub #451,The Services page shows the approved service menu and packages,Joe,P1,in review,,,#3,,Built on claude/consult-v2 2026-12-16; the published branch still has the older page
+CSW-03,Pages,agile-hub #451,"A Pricing page exists, with no dollar amounts until Joe sets them",Joe,P1,in review,,,#3,,Built on claude/consult-v2; not published
+CSW-04,Pages,agile-hub #452,"A product page describes the ONE BD platform, with tiers that match the business model",Joe,P1,in review,,,#2,,Built on claude/consult-v2; not published. Issue 450 notes a possible conflict to settle first
+CSW-05,Joe decides,agile-hub #449,Service prices S1 to S28 and the six packages are set,Joe,P1,planned,,,,,Waits for Joe; prices stay in the consulting repo
+CSW-06,Joe decides,agile-hub #450,The website copy is approved,Joe,P1,planned,,,,,Waits for Joe; publishing CSW-02 to CSW-04 follows it
+CSW-07,Search,PR 1,"Search engines get business details, a questions list and link previews",Joe,P2,live,2026-12-13,,"#1, 90dfa63 (gh-pages)",2026-12-13 03:51 CT,PR 1 says it was built and published in 90dfa63; the PR itself is still open
+CSW-08,Search,PR 1,A preview picture shows when a link is shared,Joe,P2,planned,,,,,PR 1: none exists yet
+CSW-09,Search,PR 1,The site is added to Google Search Console,Joe,P2,planned,,,,,Needs Joe's sign-in (PR 1)
+CSW-10,Site and hosting,README.md,The main branch holds the source that is published,Joe,P2,planned,,,,,Found 2026-12-31: main has only README.md and .gitignore; the source is on claude/consult-v2 and claude/seo-schema
